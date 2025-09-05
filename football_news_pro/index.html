@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>James Sports — Football Analysis</title>
+  <meta name="description" content="Live football coverage, analysis, and community comments." />
+  <style>
+    :root {
+      --brand: #000;
+      --brand-2: #8B0000;
+      --accent: #ff0000;
+      --accent-2: #cc0000;
+      --text: #f5f5f5;
+      --card: #1a1a1a;
+      --shadow: 0 2px 14px rgba(0,0,0,.6);
+      --ring: 0 0 0 3px rgba(255,0,0,.25);
+    }
+
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg,var(--brand) 0%,#1a0000 50%,#000 100%);
+    }
+
+    header {
+      background: linear-gradient(90deg,var(--brand),var(--brand-2));
+      position: sticky;
+      top:0;
+      z-index:20;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:0.5rem 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    header .brand { font-weight:900; font-size:1.6rem; color:#f5f5f5; text-decoration:none; margin-right:2rem; }
+    .nav-buttons { display:flex; gap:1rem; flex-wrap:wrap; }
+    .nav-buttons a { color:#f5f5f5; font-weight:700; padding:0.5rem 1rem; border-radius:8px; text-decoration:none; }
+    .nav-buttons a.active, .nav-buttons a:hover { background: rgba(255,255,255,.08); }
+
+    .hero { text-align:center; padding:6rem 1rem 3rem; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:
+      linear-gradient(180deg, rgba(0,0,0,.7), rgba(139,0,0,.6)),
+      url('wp6717630.jpg') center/cover no-repeat;
+    }
+    .hero h1 { font-size: clamp(2rem,4vw,3rem); margin:.8rem 0; font-weight:900; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+    .hero p { font-size:1.05rem; opacity:.95; }
+    .btn { display:inline-block; margin-top:1.25rem; padding:12px 20px; background: var(--accent); color:white; font-weight:800; border-radius:10px; text-decoration:none; box-shadow: var(--shadow); }
+    .btn:hover { background: var(--accent-2); }
+
+    main { max-width:1100px; margin:2rem auto; padding:0 1rem; }
+    h2 { text-align:center; color:#ff3333; margin-bottom:1rem; }
+    .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+    .card { background: var(--card); padding:1.1rem; border-radius:12px; box-shadow: var(--shadow); }
+    details.card { padding:0; }
+    details.card>summary { list-style:none; cursor:pointer; padding:1rem; font-weight:800; }
+    details.card>summary::-webkit-details-marker{ display:none; }
+    details.card[open]{ outline: var(--ring); }
+
+    /* Comments */
+    #comments { max-width:700px; margin:3rem auto; }
+    #comments form { display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1rem; }
+    #comments input, #comments textarea { padding:10px; border-radius:8px; border:none; font-size:1rem; }
+    #commentList { margin-top:1rem; display:flex; flex-direction:column; gap:1rem; }
+    .comment-card { background:#222; padding:10px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.5); }
+
+    footer { background:#111; color:white; text-align:center; padding:1.2rem; margin-top:3rem; }
+    #backToTop { position:fixed; bottom:20px; right:20px; display:none; background:var(--accent); color:white; border:none; border-radius:50%; width:45px; height:45px; font-size:1.5rem; cursor:pointer; box-shadow:0 8px 26px rgba(0,0,0,.8);}
+    #backToTop:hover { background:var(--accent-2); }
+
+    .toast { position:fixed; bottom:16px; right:16px; background:#222; color:#fff; border-radius:10px; padding:.8rem 1rem; opacity:0; transform:translateY(10px); transition:0.25s ease; z-index:50; }
+    .toast.show{ opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">James Sports</a>
+  <div class="nav-buttons">
+    <a href="index.html">Home</a>
+    <a href="transfers.html">Transfers</a>
+    <a href="highlights.html">Highlights</a>
+    <a href="news.html" class="active">News</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">James Sports — Trusted Worldwide</span>
+  <h1>Breaking Football Stories</h1>
+  <p>Transfers • Live Scores • Tactical Analysis • Exclusive Interviews</p>
+  <a href="transfers.html" class="btn">View Transfers</a>
+</section>
+
+<main>
+  <section id="coverage">
+    <h2>Our Coverage</h2>
+    <div class="cards" role="list">
+      <article class="card" role="listitem"><h3>Breaking News</h3><p>Fast, verified transfer and match updates.</p></article>
+      <article class="card" role="listitem"><h3>Match Reports</h3><p>Detailed coverage of key games across Europe and beyond.</p></article>
+      <article class="card" role="listitem"><h3>Exclusive Analysis</h3><p>Tactical insights that explain the why behind results.</p></article>
+      <article class="card" role="listitem"><h3>Interviews</h3><p>Direct voices from players, coaches, and analysts.</p></article>
+    </div>
+  </section>
+
+  <!-- Follow on X -->
+  <section id="follow" style="text-align:center; margin:3rem auto;">
+    <h2>Follow Us on X</h2>
+    <p>Stay updated with the latest football news and transfers.</p>
+    <a href="https://x.com/chibuzokai53316" target="_blank" rel="noopener noreferrer" class="btn" style="border:none">
+      Follow @chibuzokai53316
+    </a>
+  </section>
+
+  <!-- Comments Section -->
+  <section id="comments">
+    <h2>Comments</h2>
+    <form id="commentForm">
+      <input type="text" id="commentName" placeholder="Your Name" required>
+      <textarea id="commentText" placeholder="Your comment" required></textarea>
+      <button type="submit" class="btn" style="border:none">Post Comment</button>
+    </form>
+    <div id="commentList"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> James Sports — All rights reserved.</p>
+</footer>
+
+<button id="backToTop" title="Back to top">↑</button>
+<div id="toast" class="toast"></div>
+
+<script>
+  // Back to top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', ()=> backToTop.style.display = window.scrollY > 300 ? 'block':'none');
+  backToTop.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Toast function
+  const toastEl = document.getElementById('toast');
+  function toast(msg, timeout=2400){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(()=> toastEl.classList.remove('show'), timeout);
+  }
+
+  // Comments handling
+  const commentForm = document.getElementById('commentForm');
+  const commentList = document.getElementById('commentList');
+  const COMMENTS_KEY = 'fno_comments';
+
+  function sanitize(text){
+    // simple bad word filter
+    const forbidden = ['sex','porn','xxx','fuck','shit','bitch','ass'];
+    let t = text.toLowerCase();
+    for(let word of forbidden) t = t.replaceAll(word,'[removed]');
+    return t;
+  }
+
+  function loadComments(){
+    const stored = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
+    commentList.innerHTML = '';
+    stored.forEach(c=>{
+      const div = document.createElement('div');
+      div.className='comment-card';
+      div.innerHTML = `<strong>${c.name}</strong><p>${c.text}</p>`;
+      commentList.appendChild(div);
+    });
+  }
+
+  commentForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = sanitize(document.getElementById('commentName').value.trim());
+    const text = sanitize(document.getElementById('commentText').value.trim());
+    if(!name||!text){ toast('Please fill in valid comment'); return; }
+    const stored = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]');
+    stored.push({name,text});
+    localStorage.setItem(COMMENTS_KEY, JSON.stringify(stored));
+    loadComments();
+    commentForm.reset();
+    toast('Comment posted!');
+  });
+
+  loadComments();
+
+  // Set current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

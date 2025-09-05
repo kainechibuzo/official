@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Highlights - James Sports</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+    }
+
+    header {
+      background: linear-gradient(90deg, #000000, #8B0000);
+      padding: 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.6);
+    }
+    header .brand {
+      color: #f5f5f5;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .nav-buttons {
+      margin-top: 0.5rem;
+    }
+    .nav-buttons a {
+      color: #f5f5f5;
+      margin: 0 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.25s ease;
+    }
+    .nav-buttons a:hover, .nav-buttons a.active {
+      background: rgba(255,255,255,0.08);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff3333;
+      margin-bottom: 2rem;
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    iframe {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.6);
+      height: 180px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #111;
+      margin-top: 2rem;
+      border-top: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">James Sports</a>
+  <div class="nav-buttons">
+    <a href="index.html">Home</a>
+    <a href="transfers.html">Transfers</a>
+    <a href="highlights.html">Highlights</a>
+    <a href="news.html" class="active">News</a>
+    <a href="analysis.html">analysis</a>
+    <a href="contact.html">Contact</a>
+ 
+  </div>
+</header>
+
+<main>
+  <h1>Football Highlights</h1>
+<div class="videos">
+  <!-- Highlight 1 -->
+  <iframe src="https://www.youtube.com/embed/DMSvWk9Gz_c" 
+    title="Manchester City vs Juventus Highlights" frameborder="0" allowfullscreen></iframe>
+
+  <!-- Highlight 2 -->
+  <iframe src="https://www.youtube.com/embed/8tq9gG1h-2I" 
+    title="Real Madrid vs Barcelona Highlights" frameborder="0" allowfullscreen></iframe>
+
+  <!-- Highlight 3 -->
+  <iframe src="https://www.youtube.com/embed/JGD-XpGhI48" 
+    title="Liverpool vs Chelsea Highlights" frameborder="0" allowfullscreen></iframe>
+</div>
+
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> James Sports — All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
+
+

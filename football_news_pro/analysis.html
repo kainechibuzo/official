@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Football Analysis - James Sports</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #111;
+    color: #eee;
+  }
+  header {
+    background: linear-gradient(90deg, #000000, #8B0000);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  }
+  header .brand {
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: #f5f5f5;
+    text-decoration: none;
+    margin-right: 2rem;
+  }
+  .nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nav-buttons a {
+    color: #f5f5f5;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: background 0.25s ease;
+    text-decoration: none;
+  }
+  .nav-buttons a:hover, .nav-buttons a.active {
+    background: rgba(255,255,255,0.08);
+  }
+  main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  h1 {
+    text-align: center;
+    color: #ff3333;
+    margin-bottom: 2rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    color: #e63946;
+    margin: 0 0 10px 0;
+  }
+  .card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .hidden {
+    display: none;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: #8b0000;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: #e63946;
+  }
+  footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    background: #000;
+    border-top: 2px solid #8b0000;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">James Sports</a>
+  <div class="nav-buttons">
+    <a href="index.html">Home</a>
+    <a href="transfers.html">Transfers</a>
+    <a href="news.html">News</a>
+    <a href="analysis.html" class="active">Analysis</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<main>
+  <h1>Latest Tactical Analysis</h1>
+  <div class="grid" id="analysis-container">
+    <!-- Articles will be dynamically inserted here -->
+  </div>
+</main>
+
+<footer>
+  <p>&copy; <span id="year"></span> James Sports — Tactical Analysis</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== Latest tactical analysis data =====
+  const analysisData = [
+    {
+      title: "Manchester City: Tactical Weaknesses Exposed",
+      description: "Analyzing City’s vulnerabilities after a shaky start to the season.",
+      image: "images/mancity.jpg",
+      content: `
+        <h3>The Predictability Problem</h3>
+        <p>Opponents close central channels forcing City wide, leaving Haaland isolated.</p>
+        <h3>Injuries & Midfield Imbalance</h3>
+        <p>De Bruyne’s absence slows buildup. Rodri overworked, City lose structure.</p>
+        <h3>Defensive Gaps</h3>
+        <p>Stones inconsistent, Laporte gone, counterattacks expose City’s backline.</p>
+      `
+    },
+    {
+      title: "Liverpool: The Isak Effect",
+      description: "How Alexander Isak transformed Liverpool’s attack this season.",
+      image: "images/liverpool.jpg",
+      content: `
+        <p>Slot’s 4-2-3-1 allows Isak to drop deep freeing Salah & Ekitike. Liverpool looks fluid and unpredictable.</p>
+      `
+    },
+    {
+      title: "Arsenal: Mastering the Low Block",
+      description: "Arteta’s defensive strategy reshapes Arsenal into title contenders.",
+      image: "images/arsenal.jpg",
+      content: `
+        <p>Declan Rice anchors midfield. Saliba & Gabriel dominate defensively. Arsenal can control possession or sit deep.</p>
+      `
+    },
+    {
+      title: "PSG: Dominance with Discipline",
+      description: "How Enrique structured PSG for balance and pressing intensity.",
+      image: "images/psg.jpg",
+      content: `
+        <p>Doce, Vitinha, and Joao Neves provide balance. PSG press efficiently, looks like a CL-winning unit.</p>
+      `
+    }
+  ];
+
+  const container = document.getElementById('analysis-container');
+  container.innerHTML = analysisData.map(article => `
+    <div class="card">
+      <img src="${article.image}" alt="${article.title}">
+      <h3>${article.title}</h3>
+      <p>${article.description}</p>
+      <div class="hidden">${article.content}</div>
+      <a href="#" class="btn" onclick="toggleContent(event, this)">Read More</a>
+    </div>
+  `).join('');
+
+  function toggleContent(event, btn) {
+    event.preventDefault();
+    const content = btn.previousElementSibling;
+    content.classList.toggle("hidden");
+    btn.textContent = content.classList.contains("hidden") ? "Read More" : "Read Less";
+  }
+</script>
+
+</body>
+</html>
